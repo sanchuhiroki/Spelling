@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spelling Bee Practice</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fffbee;
+      text-align: center;
+      padding: 2em;
+    }
+    h1 {
+      color: #ffb300;
+    }
+    .word-box {
+      font-size: 1.4em;
+      margin: 20px 0;
+      padding: 10px;
+      border: 2px solid #ffcc00;
+      border-radius: 8px;
+      display: inline-block;
+      background: #fff8dc;
+    }
+    input {
+      font-size: 1.2em;
+      padding: 0.5em;
+      width: 70%;
+      max-width: 300px;
+    }
+    button {
+      font-size: 1.1em;
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffd54f;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #ffb300;
+      color: white;
+    }
+    #message {
+      font-size: 1.3em;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐝 Spelling Bee Practice 🐝</h1>
+
+  <div class="word-box" id="word-box">Press “Start” to begin!</div>
+  <div>
+    <button id="speakBtn">🔊 発音を聞く</button>
+    <button id="nextBtn">▶️ 次の単語</button>
+  </div>
+  <div>
+    <input type="text" id="answer" placeholder="つづりを入力..." />
+    <button id="checkBtn">✅ チェック</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script>
+    const words = [
+      "apple", "banana", "school", "teacher", "elephant", "orange",
+      "beautiful", "library", "friend", "family", "chocolate",
+      "butterfly", "mountain", "river", "happy", "pencil", "holiday",
+      "music", "computer", "garden"
+    ];
+
+    let currentWord = "";
+    const wordBox = document.getElementById("word-box");
+    const answer = document.getElementById("answer");
+    const message = document.getElementById("message");
+
+    document.getElementById("nextBtn").onclick = () => {
+      currentWord = words[Math.floor(Math.random() * words.length)];
+      wordBox.textContent = "👂 Listen and spell the word!";
+      message.textContent = "";
+      answer.value = "";
+      speakWord();
+    };
+
+    document.getElementById("checkBtn").onclick = () => {
+      const user = answer.value.trim().toLowerCase();
+      if (!currentWord) {
+        message.textContent = "まず『次の単語』を押してね！";
+        return;
+      }
+      if (user === currentWord) {
+        message.textContent = "🎉 正解！すごい！";
+        message.style.color = "green";
+      } else {
+        message.textContent = `❌ 残念！正しくは「${currentWord}」`;
+        message.style.color = "red";
+      }
+    };
+
+    document.getElementById("speakBtn").onclick = speakWord;
+
+    function speakWord() {
+      if (!currentWord) {
+        message.textContent = "『次の単語』を押してスタートしよう！";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(currentWord);
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
